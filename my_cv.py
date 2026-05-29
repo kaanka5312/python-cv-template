@@ -13,8 +13,6 @@ def experience(doc):
         doc.append("\n Attending Physician")
         
 
-
-
 def education(doc):
     with doc.create(Section("Education", numbering=False)):
         # Ege University
