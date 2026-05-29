@@ -6,48 +6,49 @@ from pylatex import Document, Package, Section
 from pylatex.utils import NoEscape, bold, escape_latex, italic
 from scholarly import scholarly
 
+def experience(doc):
+    with doc.create(Section("Professional Experience", numbering = False)):
+        doc.append(bold("Agri Research and Traning Hospital, Agri, Türkiye"))
+        doc.append(NoEscape(r"\hfill March 2026 - Present"))
+        doc.append("\n Attending Physician")
+        
+
+
 
 def education(doc):
     with doc.create(Section("Education", numbering=False)):
-        # Colubmia University
-        doc.append(bold("Columbia University, New York, NY"))
-        doc.append(NoEscape(r"\hfill May 2025"))
-        doc.append("\nM.S. in Materials Science and Engineering")
-        doc.append("\n- Advisor: Prof. Simon Billinge")
-        doc.append("\n- Department of Applied Physics and Applied Mathematics")
+        # Ege University
+        doc.append(bold("Ege University, Department of Psychiatry, Izmir"))
+        doc.append(NoEscape(r"\hfill Jan 2021 - March 2026"))
+        doc.append("\n Residient Doctor")
 
         # Cooper Union
         doc.append("\n\n")
-        doc.append(bold("Cooper Union, New York, NY"))
-        doc.append(NoEscape(r"\hfill May 2023"))
+        doc.append(bold("Istanbul University, Cerrahpasa Medical Faculty"))
+        doc.append(NoEscape(r"\hfill Sep 2014 - Oct 2020"))
         doc.append(
-            "\nB.E. in Chemical Engineering, "
-            "minors in Computer Science and Chemistry"
+            "\n Bachelor Student"
         )
-        doc.append("\n- Advisor: Prof. Robert Topper")
-        doc.append("\n- Department of Chemical Engineering")
 
 
 def interests(doc):
     with doc.create(Section("Interests", numbering=False)):
         doc.append(
-            "Data-driven materials discovery, High-throughput, Experimental "
-            "validation, Open-source development, DFT, Deep neural network "
-            "potential"
+                "Psychiatry, Computational Neuroimaging, fMRI, Statistics,"
+            "Bayesian Statistics, Computational Modelling, Neural Mass Modelling"
         )
 
 
 def awards(doc):
     with doc.create(Section("Awards", numbering=False)):
         doc.append(
-            "2023 American Chemical Society (ACS) "
-            "New York Outstanding Student Award\n"
+            "Prof. Dr. Timucin Oral Travel Grant - 2026\n"
         )
-        doc.append("2023 American Institute of Chemists (AIC) Student Award\n")
-        doc.append("2022 Summer STEM Teaching Fellowship, Cooper Union\n")
-        doc.append("4-Year Half-tuition Merit Scholarship, Cooper Union\n")
-        doc.append("4-Year Innovator’s Merit Scholarship, Cooper Union\n")
-        doc.append("4-Year Corporate Scholarship, Donghwa Enterprise")
+        doc.append("ECNP Excellence Award - 2025\n")
+        doc.append("Proje Teşvik Ödülü - 2025\n")
+        doc.append("ECNP Excellence Award - 2023\n")
+        doc.append("Araştırma Bildiri Ödülü - 2022\n")
+        
 
 
 def publications(doc):
@@ -196,7 +197,12 @@ def _get_github_repo_stars(owner: str, repo: str) -> int:
     url = f"https://api.github.com/repos/{owner}/{repo}"
     response = requests.get(url)
     data = response.json()
-    return data["stargazers_count"]
+    # Check if the API returned an error message (like a rate limit or 404)
+    if "message" in data:
+        print(f"GitHub API Error for {owner}/{repo}: {data['message']}")
+        return 0 # Return 0 stars safely so the script doesn't crash
+    # Safely get the count, defaulting to 0 if something else goes wrong
+    return data.get("stargazers_count", 0)
 
 
 def _load_json_file_date(file_path: str, sorted_by_date=True) -> dict:
@@ -259,24 +265,23 @@ if __name__ == "__main__":
     )
     doc.append(
         NoEscape(
-            r"\moveleft.5\hoffset\centerline{\small sl5400@columbia.edu | "
-            r"\href{https://bobleesj.github.io/}{bobleesj.github.io} "
-            r"| (404) 747-2468}"
-        )
+            r"\moveleft.5\hoffset\centerline{\small kaanka5312@gmail.com}"
+                    )
     )
 
     # Sections
+    experience(doc)
     education(doc)
     interests(doc)
     awards(doc)
     manuscripts(doc)
     publications(doc)
-    presentations(doc)
-    software(doc)
-    coursework(doc)
-    teaching(doc)
-    leadership(doc)
-    service(doc)
+    #presentations(doc)
+    #software(doc)
+    #coursework(doc)
+    #teaching(doc)
+    #leadership(doc)
+    #service(doc)
 
     # Generate the PDF
-    doc.generate_pdf("Kaan_Keskin_CV", clean_tex=True)
+    doc.generate_pdf("Kaan_Keskin_CV", clean_tex=True, compiler = "pdflatex")
