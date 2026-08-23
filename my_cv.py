@@ -120,21 +120,6 @@ def software(doc):
             doc.append(_add_two_extra_line_break_if_not_last_item(data, i))
 
 
-def coursework(doc):
-    with doc.create(Section("Graduate coursework", numbering=False)):
-        doc.append(bold("Computation: "))
-        doc.append(
-            "Deep Learning, Natural Language Processing, Introduction to "
-            "Numerical Analysis "
-        )
-        doc.append(bold("Materials Science & Chemical Engineering: "))
-        doc.append(
-            "Phonons, Electrons, Condensed Matter Physics I, Crystallography, "
-            "Electronic & Magnetic Properties of Solids, Mechanical Behaviors "
-            "of Materials, Materials Thermodynamics, Kinetics of "
-            "Transformations, Polymer Technology and Engineering"
-        )
-
 
 def teaching(doc):
     with doc.create(Section("Teaching experience", numbering=False)):
