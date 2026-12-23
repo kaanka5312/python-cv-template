@@ -248,7 +248,7 @@ if __name__ == "__main__":
     )
     doc.append(
         NoEscape(
-            r"\moveleft.5\hoffset\centerline{\small kaanka5312@gmail.com}"
+            r"\moveleft.5\hoffset\centerline{\small kaan.keskin1@saglik.gov.tr kaanka5312@gmail.com}"
                     )
     )
 
